@@ -1,2 +1,3 @@
+- hardening: server handlers validate inputs quietly and apply rate limits
 - 0.2.2
   - added version check
