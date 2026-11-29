@@ -29,6 +29,20 @@ local function setup()
         end,
         Wait = coroutine.yield,
         Kora = {
+            bridge = {
+                hasItem = function(src, item)
+                    if item == nil then src, item = 1, src end
+                    return (state.items[src][item] or 0) > 0
+                end,
+                removeItem = function(src, item, amount)
+                    if (state.items[src][item] or 0) < amount then return false end
+                    state.items[src][item] = state.items[src][item] - amount
+                    state.removed = state.removed + amount
+                    if state.reenter then state.reenter() end
+                    return true
+                end,
+                addItem = function(_, _, amount) state.fish = state.fish + amount; return true end,
+            },
             callback = { register = function(name, fn, options)
                 state.callbacks[name], state.callbackOptions[name] = fn, options
             end },
@@ -52,20 +66,6 @@ local function setup()
         },
         exports = {
             kora_core = { createUseable = function(_, name, fn) state.useables[name] = fn end },
-            ['qb-inventory'] = {
-                HasItem = function(_, src, item)
-                    if item == nil then src, item = 1, src end
-                    return (state.items[src][item] or 0) > 0
-                end,
-                RemoveItem = function(_, src, item, amount)
-                    if (state.items[src][item] or 0) < amount then return false end
-                    state.items[src][item] = state.items[src][item] - amount
-                    state.removed = state.removed + amount
-                    if state.reenter then state.reenter() end
-                    return true
-                end,
-                AddItem = function(_, _, _, amount) state.fish = state.fish + amount; return true end,
-            },
             kora_skills = {
                 getRep = function() return { level = state.level } end,
                 addRep = function(_, _, skill, amount) assert(skill == 'fishing'); state.xp = state.xp + amount end,

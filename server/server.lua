@@ -110,7 +110,7 @@ local function getBait(src)
         local requiredLevel = baitData.level or 1
         if requiredLevel < bestLevel
             and currentLevel >= requiredLevel
-            and exports['qb-inventory']:HasItem(src, bait)
+            and Kora.bridge.hasItem(src, bait)
         then
             bestBait, bestLevel = bait, requiredLevel
         end
@@ -143,7 +143,7 @@ Kora.callback.register('kora_fishing:server:beginCatch', function(src)
 
     local zone, zoneIndex = isInsideZone(src)
     if not zone or zoneIndex ~= fishing.zone then return false, Kora.lang('Fishing.left_fishing_zone') end
-    if not zone.poles[fishing.rod] or not exports['qb-inventory']:HasItem(src, fishing.rod) then
+    if not zone.poles[fishing.rod] or not Kora.bridge.hasItem(src, fishing.rod) then
         return false, Kora.lang('Fishing.no_usable_pole')
     end
 
@@ -171,18 +171,18 @@ RegisterNetEvent('kora_fishing:server:catchFish', function(requestedZone, proof,
     local zone, zoneIndex = isInsideZone(src)
     if not zone or zoneIndex ~= fishing.zone or (requestedZone ~= nil and requestedZone ~= zoneIndex) then return end
     local rod = zone.poles[fishing.rod]
-    if not rod or not exports['qb-inventory']:HasItem(src, fishing.rod) then return end
+    if not rod or not Kora.bridge.hasItem(src, fishing.rod) then return end
     local bait = rod.baits[pending.bait]
-    if not bait or not exports['qb-inventory']:HasItem(src, pending.bait) then return end
+    if not bait or not Kora.bridge.hasItem(src, pending.bait) then return end
     local level = (exports.kora_skills:getRep(src, 'fishing') or {}).level or 1
     if level < (bait.level or 1) then return end
     if not Kora.minigames.consumeProof(src, proof, 'fishing', authorization) then return end
 
     -- Consume before inventory exports so an in-flight catch cannot be rewarded twice.
     fishing.pending = nil
-    if exports['qb-inventory']:RemoveItem(src, pending.bait, 1) then
+    if Kora.bridge.removeItem(src, pending.bait, 1) then
         local caughtFish = bait.catch[math.random(#bait.catch)]
-        exports['qb-inventory']:AddItem(src, caughtFish, 1)
+        Kora.bridge.addItem(src, caughtFish, 1)
         exports.kora_skills:addRep(src, 'fishing', bait.xp)
     end
 end)
