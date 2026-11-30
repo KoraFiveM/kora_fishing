@@ -14,7 +14,6 @@ local function setup(edit)
     env.vector4 = function(x, y, z, w) return { x = x, y = y, z = z, w = w } end
     local state = { owned = {}, definitions = {}, targets = {}, updates = {}, opened = {}, progress = {}, events = {}, notices = {}, lookups = 0, allowed = true, result = true }
     env.exports = {
-        ['qb-inventory'] = { HasItem = function(_, name) return state.owned[name] == true end },
         kora_core = { getShared = function(_, kind, name)
             assert(kind == 'items'); state.lookups = state.lookups + 1
             local record = state.definitions[name]
@@ -25,6 +24,7 @@ local function setup(edit)
         kora_target = { addBoxZone = function(_, definition) state.targets[#state.targets + 1] = definition end },
     }
     env.Kora = {
+        bridge = { hasItem = function(name) return state.owned[name] == true end },
         nui = {
             registerApp = function(app) state.app = app end,
             updateApp = function(id, update) state.updates[#state.updates + 1] = { id = id, update = update } end,

@@ -8,7 +8,7 @@ end
 
 local function hasFishingPole(zoneData)
     for pole in pairs(zoneData.poles) do
-        if exports['qb-inventory']:HasItem(pole) then
+        if Kora.bridge.hasItem(pole) then
             return true
         end
     end
@@ -70,7 +70,7 @@ RegisterNetEvent('kora_fishing:client:goFish', function(rod)
         return
     end
 
-    if not exports['qb-inventory']:HasItem(rod) then
+    if not Kora.bridge.hasItem(rod) then
         Kora.notify.send({ title = Kora.lang('Fishing.title'), message = Kora.lang('Fishing.missing_pole'), type = 'error' })
         return
     end
