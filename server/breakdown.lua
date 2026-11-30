@@ -1,19 +1,20 @@
 Kora.callback.register('kora_fishing:server:openRefineMenu', function(source, key)
-    local src = source
-    assert(src and key, 'Invalid source or key')
-    assert(Config.Locations and Config.Locations.breakdown and Config.Locations.breakdown.locations[key], 'Invalid breakdown location key')
-    assert(Kora.distance.player(src, Config.Locations.breakdown.locations[key].coords, 5), 'Player is too far from the breakdown location')
-    return true
+    local location = type(key) == 'string' and Config.Locations and Config.Locations.breakdown
+        and Config.Locations.breakdown.locations[key] or nil
+    return location ~= nil and Kora.guard.near(source, location.coords, 5)
 end)
 
 RegisterServerEvent('kora_fishing:server:refineItem', function(key, item)
     local src = source
-    assert(src and key and item, 'Invalid parameters')
-    assert(Config.Locations and Config.Locations.breakdown and Config.Locations.breakdown.locations[key], 'Invalid breakdown location key')
-    assert(Kora.distance.player(src, Config.Locations.breakdown.locations[key].coords, 5), 'Player is too far from the breakdown location')
-    local bd = Config.Locations.breakdown
-    local refineData = bd.items[item]
-    assert(refineData, 'Invalid item')
+    if not Kora.guard.rate(src, 'fishing:refine', 10, 10000) then return end
+    local breakdown = Config.Locations and Config.Locations.breakdown
+    local location = type(key) == 'string' and breakdown and breakdown.locations[key] or nil
+    local refineData = type(item) == 'string' and breakdown and breakdown.items[item] or nil
+    if not location or not refineData or not Kora.guard.near(src, location.coords, 5) then
+        Kora.guard.violation(src, 'fishing.refine')
+        return
+    end
+    local bd = breakdown
     local item, rank = refineData.item, refineData.rank
     local give = {}
     if not exports.kora_inventory:removeItem(src, item, 1) then return end
