@@ -4,7 +4,8 @@ description " Fishing For The Kora Framework"
 fx_version "cerulean"
 game "gta5"
 dependency 'kora_lib'
-version  '0.2.2'
+dependency 'kora_target'
+version '1.0.0'
 
 dependency {
 	'kora_core',
