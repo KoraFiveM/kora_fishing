@@ -13,8 +13,14 @@ dependency {
 	'kora_inventory'
 }
 client_scripts {
+	-- functions.lua first, then the rest in the order 'client/**.lua' gave (the glob loaded functions.lua twice).
 	'client/functions.lua',
-	'client/**.lua',
+	'client/blips.lua',
+	'client/breakdown.lua',
+	'client/client_catalog.lua',
+	'client/fishing.lua',
+	'client/sales.lua',
+	'client/shops.lua',
 }
 
 server_scripts {
