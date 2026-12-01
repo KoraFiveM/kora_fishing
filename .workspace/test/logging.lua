@@ -1,4 +1,4 @@
--- Run from kora_fishing: lua tests/logging.lua
+-- Run from kora_fishing: lua .workspace/test/logging.lua
 -- A failed purchase refund must reach Kora.logging.error (event + error in fields), never print.
 local calls, handlers = {}, {}
 local env = setmetatable({}, { __index = _G })

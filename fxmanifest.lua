@@ -30,7 +30,7 @@ shared_scripts {
 lua54 'yes'
 
 -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
-qa_feature 'tests/*.feature'
+qa_feature '.workspace/qa/*.feature'
 
 files {
     'locales/*.lua'
