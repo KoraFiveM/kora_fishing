@@ -32,9 +32,9 @@ Fishing and magnet fishing for the Kora framework.
 
 ## Configuration
 
-Settings live in `shared/config.lua`. Debug output is off by default. The items to define are listed in [docs/items.md](docs/items.md).
+Settings live in `shared/config.lua`. Debug output is off by default. The items to define are listed in [docs/items.md](.workspace/docs/items.md).
 
-Full documentation: [docs/](docs/index.md).
+Full documentation: [.workspace/docs/](.workspace/docs/index.md).
 
 ## Licence
 

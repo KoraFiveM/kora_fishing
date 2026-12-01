@@ -1,4 +1,4 @@
--- Run from kora_fishing: lua tests/breakdown.lua [breakdown-source] [resource-root]
+-- Run from kora_fishing: lua .workspace/test/breakdown.lua [breakdown-source] [resource-root]
 -- Actual config, shared item catalogue, item resolver and registered target/app callbacks; host boundaries are inert.
 local resource = arg[2] or '.'
 local sourcePath = arg[1] or resource .. '/client/breakdown.lua'
