@@ -36,4 +36,4 @@ files {
     'locales/*.lua'
 }
 
-server_script 'kora_versioncheck.lua'
+server_script 'server/kora_versioncheck.lua'
