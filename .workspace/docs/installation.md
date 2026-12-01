@@ -81,4 +81,3 @@ Used but not declared as a dependency:
 ## Testing
 
 - `.workspace/test/run.sh` runs `.workspace/test/catches.lua` (catch authority, timing, proof binding, replay, client lifecycle, shop eligibility) and `.workspace/test/breakdown.lua` (refine app) with the system `lua`. `.workspace/test/breakdown.lua` reads `../kora_core/shared/items.lua`, so `kora_core` must be checked out next to this resource.
-- `.workspace/qa/checklist-jobs.feature` holds manual QA scenarios for `kora_qa` (registered with `qa_feature` in `fxmanifest.lua`).

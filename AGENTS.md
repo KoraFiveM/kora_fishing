@@ -1,6 +1,6 @@
 # kora_fishing agent guide
 
-`kora_fishing` is a Kora fishing and magnet-fishing resource: players use poles in configured dock zones, play a `kora_lib` minigame for catches and XP (`kora_skills`), buy gear, sell fish, and refine salvage. Layout: `fxmanifest.lua`, `shared/config.lua` (all config), `client/` (fishing loop and zones, shop, buyer and refine NUI apps, catalog and `/fishcatalog`, blips), `server/` (catch authority, shop, buyer, refine) and `.workspace/test/` (Lua regression scripts) and `.workspace/qa/` (kora_qa feature file).
+`kora_fishing` is a Kora fishing and magnet-fishing resource: players use poles in configured dock zones, play a `kora_lib` minigame for catches and XP (`kora_skills`), buy gear, sell fish, and refine salvage. Layout: `fxmanifest.lua`, `shared/config.lua` (all config), `client/` (fishing loop and zones, shop, buyer and refine NUI apps, catalog and `/fishcatalog`, blips), `server/` (catch authority, shop, buyer, refine) and `.workspace/test/` (Lua regression scripts).
 
 ## Documentation
 
