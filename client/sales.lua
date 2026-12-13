@@ -1,6 +1,8 @@
 local function hasItem(item)
     -- registerApp builds the menu at load, before the qb-inventory compat export may exist.
-    local ok, has = pcall(function() return Kora.bridge.hasItem(item) end)
+    local ok, has = pcall(function()
+        return Kora.bridge.hasItem(item)
+    end)
     return ok and has == true
 end
 
@@ -9,7 +11,7 @@ local sellAction = 'kora_fishing:sell'
 local currentBuyerKey = nil
 local function buildBuyerItems()
     local items = {}
-    for itemKey, item in ipairs( Config.Locations.buyer.items) do
+    for itemKey, item in ipairs(Config.Locations.buyer.items) do
         if hasItem(item.item) then
             local itemInfo = itemData(item.item)
             items[#items + 1] = {
@@ -31,15 +33,17 @@ local function buildBuyerItems()
 end
 
 local function buildNavigation()
-    return { {
-        id = 'sell',
-        label = Kora.lang('Buyer.sell_catch'),
-        icon = 'Fish',
-        content = {
-            title = Kora.lang('Buyer.sell_your_catch'),
-            blocks = { { type = 'list', id = 'items', items = buildBuyerItems() } },
+    return {
+        {
+            id = 'sell',
+            label = Kora.lang('Buyer.sell_catch'),
+            icon = 'Fish',
+            content = {
+                title = Kora.lang('Buyer.sell_your_catch'),
+                blocks = { { type = 'list', id = 'items', items = buildBuyerItems() } },
+            },
         },
-    } }
+    }
 end
 
 Kora.nui.registerApp({
@@ -54,7 +58,9 @@ Kora.nui.registerApp({
     footer = Kora.lang('Buyer.close'),
     navigation = buildNavigation(),
     onAction = function(actionId, context)
-        if actionId ~= sellAction then return end
+        if actionId ~= sellAction then
+            return
+        end
         local itemKey = tonumber((context.itemId or ''):match('^buyer:(%d+)$'))
         local amount = context.value and tonumber(context.value.amount)
         if not itemKey or not amount or amount <= 0 then
@@ -66,10 +72,12 @@ Kora.nui.registerApp({
 
 local function openBuyerMenu(key)
     local can = Kora.callback.trigger('kora_fishing:server:canOpenBuyerMenu', key)
-    if not can then return end
+    if not can then
+        return
+    end
     local items = buildBuyerItems()
     if #items == 0 then
-        Kora.notify.send({ title = Kora.lang('Fishing.title'), message = Kora.lang('Buyer.no_items'), type = "error" })
+        Kora.notify.send({ title = Kora.lang('Fishing.title'), message = Kora.lang('Buyer.no_items'), type = 'error' })
         return
     end
     currentBuyerKey = key
@@ -85,8 +93,9 @@ for key, location in pairs(Config.Locations.buyer.locations) do
         {
             icon = 'fas fa-fish',
             label = Kora.lang('Buyer.open'),
-            onSelect = function() openBuyerMenu(key) end,
-        }
+            onSelect = function()
+                openBuyerMenu(key)
+            end,
+        },
     })
 end
-

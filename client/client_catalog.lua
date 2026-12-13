@@ -1,4 +1,3 @@
-
 local IMAGE_BASE = 'nui://kora_inventory/images/'
 local appId = 'qb-fishing:catalog'
 local inited = false
@@ -55,8 +54,7 @@ local function buildBaitItems(poleName, poleData, level)
         baitItems[#baitItems + 1] = {
             id = poleName .. ':' .. baitName,
             label = baitItemData and baitItemData.label or baitName,
-            description = unlocked
-                and Kora.lang('Catalog.unlocked', requiredLevel)
+            description = unlocked and Kora.lang('Catalog.unlocked', requiredLevel)
                 or Kora.lang('Catalog.locked', requiredLevel),
             image = baitItemData and baitItemData.image or nil,
             tone = unlocked and 'success' or 'destructive',
@@ -79,8 +77,12 @@ local function buildPoleView(poleName, poleData, level)
                 {
                     type = 'stats',
                     items = {
-                        { label = Kora.lang('Catalog.your_level'),  value = level,                     icon = 'Star' },
-                        { label = Kora.lang('Catalog.max_level'),   value = Config.fishing.maxLevel,   icon = 'Trophy' },
+                        { label = Kora.lang('Catalog.your_level'), value = level, icon = 'Star' },
+                        {
+                            label = Kora.lang('Catalog.max_level'),
+                            value = Config.fishing.maxLevel,
+                            icon = 'Trophy',
+                        },
                     },
                 },
                 {
@@ -101,7 +103,9 @@ local function buildNavigation()
     for poleName, poleData in pairs(Config.poles) do
         nav[#nav + 1] = buildPoleView(poleName, poleData, level)
     end
-    table.sort(nav, function(a, b) return a.id < b.id end)
+    table.sort(nav, function(a, b)
+        return a.id < b.id
+    end)
     return nav
 end
 
@@ -118,7 +122,9 @@ Kora.nui.registerApp({
 })
 
 local function openFishingCatalog()
-    if Kora.nui.isAppOpen(appId) then return end
+    if Kora.nui.isAppOpen(appId) then
+        return
+    end
 
     Kora.nui.updateApp(appId, { navigation = buildNavigation() })
     Kora.nui.openApp(appId)

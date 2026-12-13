@@ -105,47 +105,51 @@ end
 Config.Locations = {
     buyer = {
         items = {
-            {item = 'flounder', price = 15},
-            {item = 'reddrum', price = 15},
-            {item = 'tuna', price = 15},
-            {item = 'steelhead', price = 30},
-            {item = 'blue_fish', price = 30},
-            {item = 'halibut', price = 30},
-            {item = 'catfish', price = 50},
-            {item = 'white_bass', price = 50},
-            {item = 'salmon', price = 50},
-            {item = 'trout', price = 60},
-            {item = 'bass', price = 60},
+            { item = 'flounder', price = 15 },
+            { item = 'reddrum', price = 15 },
+            { item = 'tuna', price = 15 },
+            { item = 'steelhead', price = 30 },
+            { item = 'blue_fish', price = 30 },
+            { item = 'halibut', price = 30 },
+            { item = 'catfish', price = 50 },
+            { item = 'white_bass', price = 50 },
+            { item = 'salmon', price = 50 },
+            { item = 'trout', price = 60 },
+            { item = 'bass', price = 60 },
         },
         locations = {
-            {coords = vector4(-1847.20, -1190.31, 13.32, 155.0), model = 'a_m_m_farmer_01', blip = blipData('Fish Buyer', 500, 3, 0.8, true)}
-        }
+            {
+                coords = vector4(-1847.20, -1190.31, 13.32, 155.0),
+                model = 'a_m_m_farmer_01',
+                blip = blipData('Fish Buyer', 500, 3, 0.8, true),
+            },
+        },
     },
     breakdown = {
         items = {
-            {item = 'rusty_usb', rank = 1},
-            {item = 'rusty_motherboard', rank = 1},
-            {item = 'rusty_scanner', rank = 1},
-            {item = 'rusty_antenna', rank = 1},
-            {item = 'copper_pipe', rank = 1},
-            {item = 'rusty_scrap_metal', rank = 1},
-            {item = 'rusty_pistol', rank = 1},
-            {item = 'rusty_sign', rank = 2},
-            {item = 'rusty_chain', rank = 2},
-            {item = 'rusty_tire', rank = 2},
-            {item = 'rusty_box', rank = 2},
-            {item = 'rusty_shotgun', rank = 3},
-            {item = 'rusty_ak', rank = 3},
-            {item = 'rusty_bike', rank = 3},
-            {item = 'rusty_wheelchair', rank = 3},
-            {item = 'closed_safe', rank = 4},
+            { item = 'rusty_usb', rank = 1 },
+            { item = 'rusty_motherboard', rank = 1 },
+            { item = 'rusty_scanner', rank = 1 },
+            { item = 'rusty_antenna', rank = 1 },
+            { item = 'copper_pipe', rank = 1 },
+            { item = 'rusty_scrap_metal', rank = 1 },
+            { item = 'rusty_pistol', rank = 1 },
+            { item = 'rusty_sign', rank = 2 },
+            { item = 'rusty_chain', rank = 2 },
+            { item = 'rusty_tire', rank = 2 },
+            { item = 'rusty_box', rank = 2 },
+            { item = 'rusty_shotgun', rank = 3 },
+            { item = 'rusty_ak', rank = 3 },
+            { item = 'rusty_bike', rank = 3 },
+            { item = 'rusty_wheelchair', rank = 3 },
+            { item = 'closed_safe', rank = 4 },
         },
         locations = {
-            {coords = vector3(1110.13, -2007.89, 31.05), blip = blipData('Breakdown Location', 867, 3, 0.8, true)}
+            { coords = vector3(1110.13, -2007.89, 31.05), blip = blipData('Breakdown Location', 867, 3, 0.8, true) },
         },
-        receiveItems = {'rubber', 'metalscrap', 'plastic', 'iron', 'copper', 'glass', 'steel'},
-        receiveAmounts = {min = 4, max = 10}
-    }
+        receiveItems = { 'rubber', 'metalscrap', 'plastic', 'iron', 'copper', 'glass', 'steel' },
+        receiveAmounts = { min = 4, max = 10 },
+    },
 }
 
 Config.Shop = {
@@ -159,20 +163,20 @@ Config.Shop = {
         category = 'Fishing',
     },
     locations = {
-        {coords = vector4(-1600.84, 5204.13, 3.31, 20.0), model = 'a_m_m_farmer_01', blip = true}
+        { coords = vector4(-1600.84, 5204.13, 3.31, 20.0), model = 'a_m_m_farmer_01', blip = true },
     },
     items = {
-       {name = 'fishing_pole',      amount = 40, price = 100, level = 1},
-       {name = 'magnet_pole',       amount = 20, price = 150, level = 15},
-       {name = 'worm',              amount = 50, price = 10, level = 1},
-       {name = 'plug_bait',         amount = 50, price = 25, level = 15},
-       {name = 'soft_plastic_bait', amount = 50, price = 45, level = 30},
-       {name = 'spinner_bait',      amount = 50, price = 55, level = 45},
-       {name = 'magnet_2lb',        amount = 10, price = 15, level = 15},
-       {name = 'magnet_5lb',        amount = 10, price = 40, level = 30},
-       {name = 'magnet_10lb',       amount = 10, price = 60, level = 45},
-       {name = 'magnet_20lb',       amount = 10, price = 80, level = 60},
-    }
+        { name = 'fishing_pole', amount = 40, price = 100, level = 1 },
+        { name = 'magnet_pole', amount = 20, price = 150, level = 15 },
+        { name = 'worm', amount = 50, price = 10, level = 1 },
+        { name = 'plug_bait', amount = 50, price = 25, level = 15 },
+        { name = 'soft_plastic_bait', amount = 50, price = 45, level = 30 },
+        { name = 'spinner_bait', amount = 50, price = 55, level = 45 },
+        { name = 'magnet_2lb', amount = 10, price = 15, level = 15 },
+        { name = 'magnet_5lb', amount = 10, price = 40, level = 30 },
+        { name = 'magnet_10lb', amount = 10, price = 60, level = 45 },
+        { name = 'magnet_20lb', amount = 10, price = 80, level = 60 },
+    },
 }
 local function zoneBlips(label)
     return {
@@ -184,7 +188,7 @@ local function zoneBlips(label)
             display = 4,
             shortRange = true,
             category = 'Fishing',
-        }
+        },
     }
 end
 Config.zones = {
@@ -397,4 +401,4 @@ Config.zones = {
             vector3(-269.92, 6644.79, 6.40),
         },
     },
-}
+}
