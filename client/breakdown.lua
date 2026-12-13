@@ -1,6 +1,8 @@
 local function hasItem(item)
     -- registerApp builds the menu at load, before the qb-inventory compat export may exist.
-    local ok, has = pcall(function() return Kora.bridge.hasItem(item) end)
+    local ok, has = pcall(function()
+        return Kora.bridge.hasItem(item)
+    end)
     return ok and has == true
 end
 if Config.Locations and Config.Locations.breakdown then
@@ -30,15 +32,17 @@ if Config.Locations and Config.Locations.breakdown then
         end
 
         local function buildNavigation()
-            return { {
-                id = 'refine',
-                label = Kora.lang('Refine.section'),
-                icon = 'Fish',
-                content = {
-                    title = Kora.lang('Refine.refine_catch'),
-                    blocks = { { type = 'list', id = 'items', items = buildRefineItems() } },
+            return {
+                {
+                    id = 'refine',
+                    label = Kora.lang('Refine.section'),
+                    icon = 'Fish',
+                    content = {
+                        title = Kora.lang('Refine.refine_catch'),
+                        blocks = { { type = 'list', id = 'items', items = buildRefineItems() } },
+                    },
                 },
-            } }
+            }
         end
 
         Kora.nui.registerApp({
@@ -53,13 +57,19 @@ if Config.Locations and Config.Locations.breakdown then
             footer = Kora.lang('Refine.close'),
             navigation = buildNavigation(),
             onAction = function(actionId, context)
-                if actionId ~= refineAction then return end
+                if actionId ~= refineAction then
+                    return
+                end
 
                 local itemKey = tonumber((context.itemId or ''):match('^refine:(%d+)$'))
-                if not itemKey then return end
+                if not itemKey then
+                    return
+                end
 
                 local item = breakdown.items[itemKey]
-                if not item then return end
+                if not item then
+                    return
+                end
 
                 local sharedItem = not item.label and itemData(item.item)
                 local label = item.label or (sharedItem and sharedItem.label) or item.item
@@ -71,21 +81,29 @@ if Config.Locations and Config.Locations.breakdown then
                     anim = {
                         dict = 'mp_arresting',
                         clip = 'a_uncuff',
-                        flag = 17
-                    }
+                        flag = 17,
+                    },
                 })
-                if not progress then return end
+                if not progress then
+                    return
+                end
                 TriggerServerEvent('kora_fishing:server:refineItem', currentBreakdownKey, itemKey)
             end,
         })
 
         local function openRefineMenu(key)
             local can = Kora.callback.trigger('kora_fishing:server:openRefineMenu', key)
-            if not can then return end
+            if not can then
+                return
+            end
 
             local items = buildRefineItems()
             if #items == 0 then
-                Kora.notify.send({ title = Kora.lang('Fishing.title'), message = Kora.lang('Refine.no_items'), type = "error" })
+                Kora.notify.send({
+                    title = Kora.lang('Fishing.title'),
+                    message = Kora.lang('Refine.no_items'),
+                    type = 'error',
+                })
                 return
             end
 
@@ -103,9 +121,11 @@ if Config.Locations and Config.Locations.breakdown then
                     {
                         icon = 'fas fa-fish',
                         label = Kora.lang('Refine.open'),
-                        onSelect = function() openRefineMenu(key) end,
-                    }
-                }
+                        onSelect = function()
+                            openRefineMenu(key)
+                        end,
+                    },
+                },
             })
         end
     end

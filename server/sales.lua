@@ -1,12 +1,17 @@
-Kora.callback.register('kora_fishing:server:canOpenBuyerMenu', function(source,  key)
-    local location = type(key) == 'string' and Config.Locations and Config.Locations.buyer
-        and Config.Locations.buyer.locations[key] or nil
+Kora.callback.register('kora_fishing:server:canOpenBuyerMenu', function(source, key)
+    local location = type(key) == 'string'
+            and Config.Locations
+            and Config.Locations.buyer
+            and Config.Locations.buyer.locations[key]
+        or nil
     return location ~= nil and Kora.guard.near(source, location.coords, 5)
 end)
 
 RegisterServerEvent('kora_fishing:server:sellItem', function(key, item, number)
     local src = source
-    if not Kora.guard.rate(src, 'fishing:sell', 10, 10000) then return end
+    if not Kora.guard.rate(src, 'fishing:sell', 10, 10000) then
+        return
+    end
     number = Kora.guard.amount(number, { min = 1, max = 1000 })
     local buyer = type(key) == 'string' and Config.Locations and Config.Locations.buyer
     local location = buyer and buyer.locations[key]

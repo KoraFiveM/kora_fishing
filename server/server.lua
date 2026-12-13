@@ -17,8 +17,12 @@ end
 local function getZoneHeightRange(zone)
     local minZ, maxZ = math.huge, -math.huge
     for _, point in ipairs(zone.points) do
-        if point.z < minZ then minZ = point.z end
-        if point.z > maxZ then maxZ = point.z end
+        if point.z < minZ then
+            minZ = point.z
+        end
+        if point.z > maxZ then
+            maxZ = point.z
+        end
     end
 
     local pad = zone.thickness or 0
@@ -92,26 +96,31 @@ end
 
 local function getBait(src)
     local rod = isFishing[src] and isFishing[src].rod
-    if not rod then return nil end
+    if not rod then
+        return nil
+    end
 
     local zoneIndex = isFishing[src] and isFishing[src].zone
-    if not zoneIndex then return nil end
+    if not zoneIndex then
+        return nil
+    end
 
     local zone = Config.zones[zoneIndex]
-    if not zone then return nil end
+    if not zone then
+        return nil
+    end
 
     local rodData = zone.poles[rod]
-    if not rodData then return nil end
+    if not rodData then
+        return nil
+    end
 
     local currentLevel = (exports.kora_skills:getRep(src, 'fishing') or {}).level or 1
 
     local bestBait, bestLevel = nil, math.huge
     for bait, baitData in pairs(rodData.baits) do
         local requiredLevel = baitData.level or 1
-        if requiredLevel < bestLevel
-            and currentLevel >= requiredLevel
-            and Kora.bridge.hasItem(src, bait)
-        then
+        if requiredLevel < bestLevel and currentLevel >= requiredLevel and Kora.bridge.hasItem(src, bait) then
             bestBait, bestLevel = bait, requiredLevel
         end
     end
@@ -121,15 +130,21 @@ end
 local function timeByLevel(rod, bait, currentLevel)
     local pole = Config.poles[rod]
     local baitData = pole and pole.baits[bait]
-    if not baitData then return nil end
+    if not baitData then
+        return nil
+    end
 
     local requiredLevel = baitData.level or 1
     local baseTime = baitData.baseTime or 12000
-    if currentLevel < requiredLevel then return nil end
+    if currentLevel < requiredLevel then
+        return nil
+    end
 
     local maxLevel = Config.fishing.maxLevel
     local minTime = Config.fishing.minTime
-    if currentLevel >= maxLevel or maxLevel <= requiredLevel then return minTime end
+    if currentLevel >= maxLevel or maxLevel <= requiredLevel then
+        return minTime
+    end
 
     local progress = (currentLevel - requiredLevel) / (maxLevel - requiredLevel)
     local time = baseTime - ((baseTime - minTime) * progress)
@@ -138,19 +153,29 @@ end
 
 Kora.callback.register('kora_fishing:server:beginCatch', function(src)
     local fishing = isFishing[src]
-    if not fishing then return false, Kora.lang('Fishing.not_fishing') end
-    if fishing.pending then return false, Kora.lang('Fishing.catch_in_progress') end
+    if not fishing then
+        return false, Kora.lang('Fishing.not_fishing')
+    end
+    if fishing.pending then
+        return false, Kora.lang('Fishing.catch_in_progress')
+    end
 
     local zone, zoneIndex = isInsideZone(src)
-    if not zone or zoneIndex ~= fishing.zone then return false, Kora.lang('Fishing.left_fishing_zone') end
+    if not zone or zoneIndex ~= fishing.zone then
+        return false, Kora.lang('Fishing.left_fishing_zone')
+    end
     if not zone.poles[fishing.rod] or not Kora.bridge.hasItem(src, fishing.rod) then
         return false, Kora.lang('Fishing.no_usable_pole')
     end
 
     local bait, level = getBait(src)
-    if not bait then return false, Kora.lang('Fishing.no_bait') end
+    if not bait then
+        return false, Kora.lang('Fishing.no_bait')
+    end
     local duration = timeByLevel(fishing.rod, bait, level)
-    if not duration then return false, Kora.lang('Fishing.bait_level') end
+    if not duration then
+        return false, Kora.lang('Fishing.bait_level')
+    end
 
     local authorization = Kora.minigames.authorizeProof(src, 'fishing')
     fishing.pending = { bait = bait, authorization = authorization, readyAt = GetGameTimer() + duration }
@@ -161,22 +186,36 @@ RegisterNetEvent('kora_fishing:server:catchFish', function(requestedZone, proof,
     local src = source
     local fishing = isFishing[src]
     local pending = fishing and fishing.pending
-    if not pending or authorization ~= pending.authorization then return end
+    if not pending or authorization ~= pending.authorization then
+        return
+    end
     if proof == nil then
         fishing.pending = nil
         return
     end
-    if type(proof) ~= 'string' or GetGameTimer() < pending.readyAt then return end
+    if type(proof) ~= 'string' or GetGameTimer() < pending.readyAt then
+        return
+    end
 
     local zone, zoneIndex = isInsideZone(src)
-    if not zone or zoneIndex ~= fishing.zone or (requestedZone ~= nil and requestedZone ~= zoneIndex) then return end
+    if not zone or zoneIndex ~= fishing.zone or (requestedZone ~= nil and requestedZone ~= zoneIndex) then
+        return
+    end
     local rod = zone.poles[fishing.rod]
-    if not rod or not Kora.bridge.hasItem(src, fishing.rod) then return end
+    if not rod or not Kora.bridge.hasItem(src, fishing.rod) then
+        return
+    end
     local bait = rod.baits[pending.bait]
-    if not bait or not Kora.bridge.hasItem(src, pending.bait) then return end
+    if not bait or not Kora.bridge.hasItem(src, pending.bait) then
+        return
+    end
     local level = (exports.kora_skills:getRep(src, 'fishing') or {}).level or 1
-    if level < (bait.level or 1) then return end
-    if not Kora.minigames.consumeProof(src, proof, 'fishing', authorization) then return end
+    if level < (bait.level or 1) then
+        return
+    end
+    if not Kora.minigames.consumeProof(src, proof, 'fishing', authorization) then
+        return
+    end
 
     -- Consume before inventory exports so an in-flight catch cannot be rewarded twice.
     fishing.pending = nil
