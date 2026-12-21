@@ -27,17 +27,25 @@ local function buildShopItems()
 end
 
 local function buildNavigation()
-    return { {
-        id = 'shop',
-        label = Kora.lang('Shop.title'),
-        icon = 'Fish',
-        content = {
-            title = Kora.lang('Shop.title'),
-            blocks = {
-                { type = 'list', id = 'items', label = Kora.lang('Shop.available_items'), empty = Kora.lang('Shop.empty'), items = buildShopItems() },
+    return {
+        {
+            id = 'shop',
+            label = Kora.lang('Shop.title'),
+            icon = 'Fish',
+            content = {
+                title = Kora.lang('Shop.title'),
+                blocks = {
+                    {
+                        type = 'list',
+                        id = 'items',
+                        label = Kora.lang('Shop.available_items'),
+                        empty = Kora.lang('Shop.empty'),
+                        items = buildShopItems(),
+                    },
+                },
             },
         },
-    } }
+    }
 end
 
 Kora.nui.registerApp({
@@ -52,7 +60,9 @@ Kora.nui.registerApp({
     footer = Kora.lang('Shop.close'),
     navigation = buildNavigation(),
     onAction = function(actionId, context)
-        if actionId ~= purchaseAction then return end
+        if actionId ~= purchaseAction then
+            return
+        end
         local itemKey = tonumber((context.itemId or ''):match('^shop:(%d+)$'))
         local amount = context.value and tonumber(context.value.amount)
         if not itemKey or not amount or amount <= 0 then
@@ -64,7 +74,9 @@ Kora.nui.registerApp({
 
 local function openShop(key)
     local confirm = Kora.callback.trigger('kora_fishing:client:confirmOpenShop', key)
-    if not confirm then return end
+    if not confirm then
+        return
+    end
     currentShopKey = key
     Kora.nui.updateApp(appId, { navigation = buildNavigation() })
     Kora.nui.openApp(appId)
@@ -78,7 +90,9 @@ for key, shopData in ipairs(Config.Shop.locations) do
         {
             icon = 'fas fa-fish',
             label = Kora.lang('Shop.open'),
-            onSelect = function() openShop(key) end,
-        }
+            onSelect = function()
+                openShop(key)
+            end,
+        },
     })
 end
